@@ -1,0 +1,7 @@
+# Plantilla de referencia. Para enviar a winget-pkgs, genere los manifiestos con
+# wingetcreate (ver PUBLICAR.md); este archivo sirve para comparar el resultado.
+PackageIdentifier: DonatellaTech.PintaCast
+PackageVersion: 1.0.0
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.9.0

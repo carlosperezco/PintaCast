@@ -1,0 +1,28 @@
+PackageIdentifier: DonatellaTech.PintaCast
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: DonatellaTech
+PublisherUrl: https://donatellatech.com/
+PublisherSupportUrl: https://github.com/carlosperezco/PintaCast/issues
+Author: Carlos N. Perez-Montenegro
+PackageName: PintaCast
+PackageUrl: https://donatellatech.com/Pinta/
+License: MIT
+LicenseUrl: https://github.com/carlosperezco/PintaCast/blob/main/LICENSE
+Copyright: Copyright (c) 2026 Carlos N. Perez-Montenegro (DonatellaTech)
+ShortDescription: Send videos, music, pictures and links from your PC to UPnP/DLNA TVs on your local network.
+Description: |-
+  PintaCast sends local files and links to any UPnP AV / DLNA-compatible TV or receiver on the
+  local network, with a play queue, subtitles and audio-track selection when the receiver is
+  PintaTV. No account, no cloud, no telemetry: it only talks to devices on your network.
+Moniker: pintacast
+Tags:
+  - dlna
+  - upnp
+  - cast
+  - media
+  - tv
+  - streaming
+ReleaseNotesUrl: https://github.com/carlosperezco/PintaCast/releases/tag/v1.0.0
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

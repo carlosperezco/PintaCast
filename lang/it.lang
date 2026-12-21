@@ -1,0 +1,94 @@
+# Italiano
+menu.file = _File
+menu.add_files = Aggiungi _file…
+menu.add_url = Aggiungi _link…
+menu.quit = _Esci
+menu.help = _Aiuto
+menu.about = _Informazioni
+
+devices.title = Dispositivi
+devices.refresh = Cerca di nuovo
+devices.searching = Ricerca di televisori nella rete…
+devices.pintatv = PintaTV: tracce, sottotitoli e altro
+
+queue.title = Coda di riproduzione
+queue.add_files = Aggiungi file
+queue.add_url = Aggiungi link
+queue.remove = Rimuovi
+queue.up = Sposta su
+queue.down = Sposta giù
+queue.clear = Svuota la coda
+queue.hint = Trascina qui video, musica o immagini, oppure usa i pulsanti in alto.
+queue.subtitle = sottotitolo
+queue.subtitles = sottotitoli
+queue.link = link
+
+player.audio = Audio
+player.subtitles = Sottotitoli
+player.off = Disattivati
+player.prev = Precedente
+player.play = Riproduci / pausa
+player.stop = Ferma
+player.next = Successivo
+player.mute = Muto
+player.volume = Volume
+
+state.PLAYING = In riproduzione
+state.PAUSED_PLAYBACK = In pausa
+state.STOPPED = Fermo
+state.TRANSITIONING = Caricamento…
+state.NO_MEDIA_PRESENT = Nessun contenuto
+state.unknown = —
+state.unreachable = Il dispositivo non risponde
+state.select_device = Scegli un dispositivo dall'elenco.
+state.foreign = Un altro programma sta controllando questo dispositivo.
+
+url.title = Aggiungi link
+url.label = Link diretto (http, https, rtsp…)
+url.name = Titolo (facoltativo)
+
+files.title = Aggiungi file
+files.media = Video, musica e immagini
+files.all = Tutti i file
+
+button.ok = _OK
+button.cancel = _Annulla
+button.add = _Aggiungi
+
+error.title = Errore
+error.no_device = Scegli prima un dispositivo.
+error.load = Il dispositivo ha rifiutato il contenuto.
+error.play = Il dispositivo non è riuscito a riprodurre il contenuto.
+error.port = Impossibile aprire la porta di rete. Verifica che nessun altro programma la stia usando.
+error.network = Impossibile avviare la rete.
+error.url = Il link non è valido (deve iniziare con http://, https://, rtsp://…).
+
+about.description = Invia video, musica, immagini e link a televisori e ricevitori DLNA della rete. Con PintaTV puoi anche scegliere tracce audio e sottotitoli, regolare sottotitoli e velocità e condividere la coda con altri PintaCast. In memoria della tartaruga dell’isola Pinta (Chelonoidis abingdonii) e di George il Solitario.
+
+menu.add_folder = Aggiungi _cartella…
+menu.open_list = _Apri playlist…
+menu.save_list = _Salva la coda come playlist…
+queue.add_folder = Aggiungi una cartella (in ordine: episodio 2 prima del 10)
+queue.remote = Coda di {n}
+queue.remote_hint = Il TV riproduce la coda di un altro PintaCast. Ciò che fai qui (aggiungere, togliere, spostare, scegliere) vale per quella coda. I tuoi file li serve questo computer finché resta aperto.
+queue.nothing_found = Nessun video o audio trovato.
+folder.title = Aggiungi cartella
+list.open_title = Apri playlist
+list.save_title = Salva la coda come playlist
+list.filter = Playlist (.m3u, .m3u8)
+list.default_name = Coda
+list.saved = Playlist salvata: {n}
+player.sub_size = Dimensione
+player.sub_delay = Ritardo (s)
+player.speed = Velocità
+player.sleep = Spegnimento
+sleep.off = Disattivato
+sleep.after = Alla fine di questo
+sleep.left = Mancano {n}
+button.save = _Salva
+error.list_read = Impossibile leggere la playlist.
+error.list_write = Impossibile salvare la playlist.
+menu.language = _Lingua
+language.system = Lingua del sistema
+language.restart = La lingua verrà applicata al riavvio di PintaCast.
+error.settings_write = Impossibile salvare le impostazioni.

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.h linguist-language=C++
+core/web/** linguist-documentation
+tools/** linguist-vendored
+*.nsi linguist-vendored
+*.sh linguist-vendored

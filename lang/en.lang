@@ -1,0 +1,94 @@
+# English
+menu.file = _File
+menu.add_files = Add _files…
+menu.add_url = Add _link…
+menu.quit = _Quit
+menu.help = _Help
+menu.about = _About
+
+devices.title = Devices
+devices.refresh = Search again
+devices.searching = Looking for TVs on the network…
+devices.pintatv = PintaTV: tracks, subtitles and more
+
+queue.title = Play queue
+queue.add_files = Add files
+queue.add_url = Add link
+queue.remove = Remove
+queue.up = Move up
+queue.down = Move down
+queue.clear = Clear the queue
+queue.hint = Drop videos, music or pictures here, or use the buttons above.
+queue.subtitle = subtitle
+queue.subtitles = subtitles
+queue.link = link
+
+player.audio = Audio
+player.subtitles = Subtitles
+player.off = Off
+player.prev = Previous
+player.play = Play / pause
+player.stop = Stop
+player.next = Next
+player.mute = Mute
+player.volume = Volume
+
+state.PLAYING = Playing
+state.PAUSED_PLAYBACK = Paused
+state.STOPPED = Stopped
+state.TRANSITIONING = Loading…
+state.NO_MEDIA_PRESENT = Nothing loaded
+state.unknown = —
+state.unreachable = The device is not responding
+state.select_device = Choose a device from the list.
+state.foreign = Another program is controlling this device.
+
+url.title = Add link
+url.label = Direct link (http, https, rtsp…)
+url.name = Title (optional)
+
+files.title = Add files
+files.media = Video, music and pictures
+files.all = All files
+
+button.ok = _OK
+button.cancel = _Cancel
+button.add = _Add
+
+error.title = Error
+error.no_device = Choose a device first.
+error.load = The device rejected the content.
+error.play = The device could not play the content.
+error.port = The network port could not be opened. Check that no other program is using it.
+error.network = The network could not be started.
+error.url = The link is not valid (it must start with http://, https://, rtsp://…).
+
+about.description = Sends video, music, pictures and links to TVs and DLNA receivers on the network. With PintaTV you can also choose audio tracks and subtitles, adjust subtitles and speed, and share the queue with other PintaCast apps. In memory of the Pinta Island tortoise (Chelonoidis abingdonii) and Lonesome George.
+
+menu.add_folder = Add _folder…
+menu.open_list = _Open playlist…
+menu.save_list = _Save queue as playlist…
+queue.add_folder = Add a folder (in order: episode 2 before 10)
+queue.remote = Queue of {n}
+queue.remote_hint = The TV is playing the queue of another PintaCast. What you do here (add, remove, move, choose) applies to that queue. Your files are served by this computer while it stays open.
+queue.nothing_found = No videos or audio files found.
+folder.title = Add folder
+list.open_title = Open playlist
+list.save_title = Save queue as playlist
+list.filter = Playlists (.m3u, .m3u8)
+list.default_name = Queue
+list.saved = Playlist saved: {n}
+player.sub_size = Size
+player.sub_delay = Delay (s)
+player.speed = Speed
+player.sleep = Sleep timer
+sleep.off = Off
+sleep.after = After this one
+sleep.left = {n} left
+button.save = _Save
+error.list_read = The playlist could not be read.
+error.list_write = The playlist could not be saved.
+menu.language = _Language
+language.system = System language
+language.restart = The language will be applied when PintaCast restarts.
+error.settings_write = The settings could not be saved.

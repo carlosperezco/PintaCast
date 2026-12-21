@@ -1,0 +1,9 @@
+PackageIdentifier: DonatellaTech.PintaCast
+PackageVersion: 1.0.0
+PackageLocale: it-IT
+Publisher: DonatellaTech
+PackageName: PintaCast
+License: MIT
+ShortDescription: Invia video, musica, immagini e link dal PC ai televisori UPnP/DLNA della rete locale.
+ManifestType: locale
+ManifestVersion: 1.9.0

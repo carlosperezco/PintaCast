@@ -1,0 +1,10 @@
+build/
+build-*/
+dist/
+instalador/
+docs/
+__pycache__/
+*.tmp
+build-dist/
+fuentes/
+fuentes-terceros-*.zip

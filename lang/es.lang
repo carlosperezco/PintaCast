@@ -1,0 +1,94 @@
+# Español
+menu.file = _Archivo
+menu.add_files = Añadir _archivos…
+menu.add_url = Añadir _enlace…
+menu.quit = _Salir
+menu.help = A_yuda
+menu.about = _Acerca de
+
+devices.title = Dispositivos
+devices.refresh = Buscar de nuevo
+devices.searching = Buscando televisores en la red…
+devices.pintatv = PintaTV: pistas, subtítulos y más
+
+queue.title = Cola de reproducción
+queue.add_files = Añadir archivos
+queue.add_url = Añadir enlace
+queue.remove = Quitar
+queue.up = Subir
+queue.down = Bajar
+queue.clear = Vaciar la cola
+queue.hint = Arrastre aquí vídeos, música o imágenes, o use los botones de arriba.
+queue.subtitle = subtítulo
+queue.subtitles = subtítulos
+queue.link = enlace
+
+player.audio = Audio
+player.subtitles = Subtítulos
+player.off = Desactivados
+player.prev = Anterior
+player.play = Reproducir / pausa
+player.stop = Detener
+player.next = Siguiente
+player.mute = Silencio
+player.volume = Volumen
+
+state.PLAYING = Reproduciendo
+state.PAUSED_PLAYBACK = En pausa
+state.STOPPED = Detenido
+state.TRANSITIONING = Cargando…
+state.NO_MEDIA_PRESENT = Sin contenido
+state.unknown = —
+state.unreachable = El dispositivo no responde
+state.select_device = Elija un dispositivo de la lista.
+state.foreign = Otro programa está controlando este dispositivo.
+
+url.title = Añadir enlace
+url.label = Enlace directo (http, https, rtsp…)
+url.name = Título (opcional)
+
+files.title = Añadir archivos
+files.media = Vídeo, música e imágenes
+files.all = Todos los archivos
+
+button.ok = _Aceptar
+button.cancel = _Cancelar
+button.add = _Añadir
+
+error.title = Error
+error.no_device = Elija primero un dispositivo.
+error.load = El dispositivo rechazó el contenido.
+error.play = El dispositivo no pudo reproducir el contenido.
+error.port = No se pudo abrir el puerto de red. Compruebe que otro programa no lo esté usando.
+error.network = No se pudo iniciar la red.
+error.url = El enlace no es válido (debe empezar por http://, https://, rtsp://…).
+
+about.description = Envía vídeo, música, imágenes y enlaces a televisores y receptores DLNA de la red. Con PintaTV permite además elegir pistas de audio y subtítulos, ajustar los subtítulos y la velocidad, y compartir la cola con otros PintaCast. En memoria de la tortuga de la isla Pinta (Chelonoidis abingdonii) y del Solitario George.
+
+menu.add_folder = Añadir _carpeta…
+menu.open_list = A_brir lista…
+menu.save_list = _Guardar la cola como lista…
+queue.add_folder = Añadir una carpeta (en orden: episodio 2 antes que 10)
+queue.remote = Cola de {n}
+queue.remote_hint = El TV reproduce la cola de otro PintaCast. Lo que haga aquí (añadir, quitar, mover, elegir) se aplica a esa cola. Sus archivos los sirve este equipo mientras esté abierto.
+queue.nothing_found = No se encontraron vídeos ni audios.
+folder.title = Añadir carpeta
+list.open_title = Abrir lista
+list.save_title = Guardar la cola como lista
+list.filter = Listas de reproducción (.m3u, .m3u8)
+list.default_name = Cola
+list.saved = Lista guardada: {n}
+player.sub_size = Tamaño
+player.sub_delay = Retraso (s)
+player.speed = Velocidad
+player.sleep = Apagado
+sleep.off = Desactivado
+sleep.after = Al terminar este
+sleep.left = Quedan {n}
+button.save = _Guardar
+error.list_read = No se pudo leer la lista.
+error.list_write = No se pudo guardar la lista.
+menu.language = _Idioma
+language.system = Idioma del sistema
+language.restart = El idioma se aplicará al reiniciar PintaCast.
+error.settings_write = No se pudieron guardar los ajustes.
