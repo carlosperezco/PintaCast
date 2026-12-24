@@ -9,3 +9,10 @@ build-dist/
 fuentes/
 fuentes-terceros-*.zip
 ppa/
+
+# Snap (snapcraft)
+parts/
+stage/
+prime/
+*.snap
+*.txt.build-log
