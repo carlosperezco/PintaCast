@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=PintaCast
+GenericName=Media sender for network TVs
+GenericName[es]=Transmisor multimedia para TV en red
+GenericName[it]=Trasmettitore multimediale per TV di rete
+Comment=Send videos, music, pictures and links to UPnP/DLNA TVs on your network
+Comment[es]=Envía vídeos, música, imágenes y enlaces a televisores UPnP/DLNA de su red
+Comment[it]=Invia video, musica, immagini e link ai televisori UPnP/DLNA della tua rete
+Exec=pintacast
+Icon=pintacast
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=DLNA;UPnP;cast;TV;media;queue;
+StartupNotify=true
+StartupWMClass=pintacast

@@ -31,6 +31,16 @@ done
 
 [[ "${MSYSTEM:-}" == "UCRT64" ]] || { echo "Ejecute este script en la terminal 'MSYS2 UCRT64'." >&2; exit 1; }
 
+# Herramientas necesarias, antes de empezar (así no se pierde la compilación ni las descargas)
+faltan=()
+command -v objdump  >/dev/null || faltan+=(mingw-w64-ucrt-x86_64-binutils)
+((INSTALADOR)) && ! command -v makensis >/dev/null && faltan+=(mingw-w64-ucrt-x86_64-nsis)
+if ((${#faltan[@]})); then
+    echo "Faltan herramientas. Instálelas con:" >&2
+    echo "  pacman -S --needed ${faltan[*]}" >&2
+    exit 1
+fi
+
 RAIZ="$(cd "$(dirname "$0")" && pwd)"
 cd "$RAIZ"
 P="$MINGW_PREFIX"                      # /ucrt64
@@ -69,18 +79,24 @@ cp "$P/share/icons/hicolor/index.theme" dist/share/icons/hicolor/
 gtk-update-icon-cache -q -f dist/share/icons/Adwaita 2>/dev/null || true
 
 # --- 3. DLL necesarias (recorre las dependencias hasta que no aparezcan nuevas) -
+# Se leen las tablas de importación con objdump (viene con el toolchain; no hace falta ldd).
+# Solo se copian las DLL que están en $P/bin; las de Windows (KERNEL32, USER32…) se ignoran.
+declare -A EN_PREFIJO=()          # nombre en minúsculas -> ruta real en $P/bin
+for f in "$P"/bin/*.dll; do EN_PREFIJO["$(basename "${f,,}")"]="$f"; done
 declare -A DLLS=()
 pendientes=(dist/bin/pintacast.exe "dist/$PIX/loaders/"*.dll)
 while ((${#pendientes[@]})); do
     f="${pendientes[0]}"; pendientes=("${pendientes[@]:1}")
     [[ -f "$f" ]] || continue
-    while read -r dll; do
+    while read -r nombre; do
+        dll="${EN_PREFIJO[${nombre,,}]:-}"
         [[ -n "$dll" && -z "${DLLS[$dll]:-}" ]] || continue
         DLLS[$dll]=1
         cp "$dll" dist/bin/
         pendientes+=("$dll")
-    done < <(ldd "$f" | awk -v p="$P/bin/" 'index($3, p) == 1 { print $3 }')
+    done < <(objdump -p "$f" | awk '/DLL Name:/ { print $3 }' | tr -d '\r')
 done
+((${#DLLS[@]})) || { echo "No se encontró ninguna DLL: ¿falta objdump? (pacman -S mingw-w64-ucrt-x86_64-binutils)" >&2; exit 1; }
 echo "DLL copiadas: ${#DLLS[@]}"
 
 # Caché de cargadores con rutas relativas (GTK es "relocatable" en MSYS2)
@@ -98,9 +114,19 @@ FUENTES_URL=()
     echo "enlazadas dinámicamente. El código fuente exacto de cada paquete está en la columna"
     echo "*Fuente* (repositorio de MSYS2)."
     echo
-    echo "| Paquete | Versión | Licencia | Proyecto | Fuente | DLL |"
-    echo "|---|---|---|---|---|---|"
+    echo "| Paquete | Versión | Licencia del paquete | Licencia de la DLL incluida | Proyecto | Fuente | DLL |"
+    echo "|---|---|---|---|---|---|---|"
 } > "$LISTA"
+
+# Paquetes cuya licencia declarada mezcla la de la biblioteca con la de sus herramientas o
+# documentación. Aquí se indica la licencia de la DLL que realmente se incluye
+# (comprobada en el código fuente de cada proyecto).
+declare -A LIC_DLL=(
+    [gettext-runtime]="LGPL-2.1-or-later (libintl)"
+    [libiconv]="LGPL-2.1-or-later (libiconv)"
+    [lcms2]="MIT (liblcms2)"
+    [xz]="0BSD (liblzma)"
+)
 
 declare -A PAQ_DLL=()
 for f in "${!DLLS[@]}" "$P/$PIX/loaders/"*.dll "$P/share/icons/Adwaita/index.theme"; do
@@ -127,13 +153,15 @@ for pkg in $(printf '%s\n' "${!PAQ_DLL[@]}" | sort); do
         cp -r "$P/share/licenses/$corto" "dist/licenses/$corto"
     fi
     # GPL (no LGPL) sin excepción de enlace ni alternativa: hay que revisarlo
+    licdll="${LIC_DLL[$corto]:-$lic}"
     marca=""
-    if grep -Eq '(^|[^L])GPL' <<<"$lic" && ! grep -Eq 'WITH|exception| OR |custom' <<<"$lic"; then
+    if grep -Eq '(^|[^L])GPL' <<<"$licdll" && ! grep -Eq 'WITH|exception| OR |custom' <<<"$licdll"; then
         marca=" **GPL: ver nota**"
-        REVISAR+=("$pkg ($lic): ${PAQ_DLL[$pkg]}")
+        REVISAR+=("$pkg ($licdll): ${PAQ_DLL[$pkg]}")
     fi
+    # Se publica el código fuente de todo lo que tenga algo de GPL o LGPL (más de lo exigido).
     if grep -q 'GPL' <<<"$lic"; then FUENTES_URL+=("$src"); fi
-    echo "| $corto | $ver | $lic$marca | $url | [código]($src) | ${PAQ_DLL[$pkg]} |" >> "$LISTA"
+    echo "| $corto | $ver | $lic | $licdll$marca | $url | [código]($src) | ${PAQ_DLL[$pkg]} |" >> "$LISTA"
 done
 
 {
@@ -162,14 +190,31 @@ fi
 
 # --- 5. Código fuente de las bibliotecas (L)GPL -------------------------------
 if ((FUENTES)); then
-    rm -rf fuentes && mkdir -p fuentes
+    # El curl de Windows usa los certificados de Windows: funciona aunque un antivirus
+    # (Avast, Kaspersky…) inspeccione HTTPS con su propio certificado. Si no existe, el de MSYS2.
+    CURL=curl
+    [[ -x /c/Windows/System32/curl.exe ]] && CURL=/c/Windows/System32/curl.exe
+    mkdir -p fuentes
     for u in $(printf '%s\n' "${FUENTES_URL[@]}" | sort -u); do
+        f="fuentes/$(basename "$u")"
+        if [[ -s "$f" ]]; then echo "Ya descargado: $(basename "$u")"; continue; fi
         echo "Descargando $(basename "$u")"
-        curl -fL --retry 3 -o "fuentes/$(basename "$u")" "$u"
+        "$CURL" -fL --retry 3 -o "$f.part" "$u" || { echo "No se pudo descargar $u" >&2; exit 1; }
+        mv "$f.part" "$f"
+    done
+    # Quitar fuentes de versiones anteriores que ya no se usan
+    for f in fuentes/*.src.tar.zst; do
+        printf '%s\n' "${FUENTES_URL[@]}" | grep -qF "/$(basename "$f")" || rm -f "$f"
     done
     (cd fuentes && sha256sum *.src.tar.zst > SHA256SUMS.txt)
     rm -f "fuentes-terceros-$VERSION.zip"
-    (cd fuentes && zip -q -r "../fuentes-terceros-$VERSION.zip" .)
+    # zip de MSYS2 si está; si no, el tar.exe de Windows 10/11, que también crea .zip
+    if command -v zip >/dev/null; then
+        (cd fuentes && zip -q -r "../fuentes-terceros-$VERSION.zip" .)
+    else
+        /c/Windows/System32/tar.exe -a -c -f "fuentes-terceros-$VERSION.zip" -C fuentes .
+    fi
+    [[ -s "fuentes-terceros-$VERSION.zip" ]] || { echo "No se pudo crear fuentes-terceros-$VERSION.zip" >&2; exit 1; }
     echo "Fuentes: fuentes-terceros-$VERSION.zip (adjuntarlo a la Release de GitHub)"
 fi
 

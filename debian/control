@@ -1,0 +1,25 @@
+Source: pintacast
+Section: video
+Priority: optional
+Maintainer: Carlos N. Perez-Montenegro <contacto@donatellatech.com>
+Build-Depends: debhelper-compat (= 13), cmake, pkgconf, libgtk-3-dev
+Standards-Version: 4.6.2
+Homepage: https://donatellatech.com/Pinta/
+Vcs-Browser: https://github.com/carlosperezco/PintaCast
+Vcs-Git: https://github.com/carlosperezco/PintaCast.git
+Rules-Requires-Root: no
+
+Package: pintacast
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: send media from this computer to UPnP/DLNA TVs
+ PintaCast finds the TVs and receivers on the local network and sends
+ them local files, whole folders, .m3u lists and links, with a play
+ queue. Files are served directly from this computer, with seeking.
+ .
+ With PintaTV as receiver it adds audio and subtitle tracks, subtitle
+ size and delay, speed, a sleep timer and a queue shared between PCs
+ and phones.
+ .
+ No account, no cloud, no telemetry and no ads; it does not store the
+ queue or history.
