@@ -3,6 +3,7 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado semántico.
 
 ## [Sin publicar]
+- Linux: snap para la Snap Store (`snap/snapcraft.yaml`, base core24, amd64 y arm64).
 - Linux: paquetes para el PPA de Ubuntu (`ppa:osirisco/pinta`): carpeta `debian/` y script
   `empaquetar_ppa.sh` (incluye el núcleo del submódulo en el archivo .orig).
 - Linux: entrada en el menú de aplicaciones (`packaging/linux/pintacast.desktop`), iconos en el tema
