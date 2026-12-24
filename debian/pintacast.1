@@ -1,0 +1,71 @@
+.TH PINTACAST 1 "December 2026" "PintaCast 1.0.0" "User Commands"
+.SH NAME
+pintacast \- send media from this computer to UPnP/DLNA TVs
+.SH SYNOPSIS
+.B pintacast
+.br
+.B pintacast \-\-list
+[\fB\-\-seconds\fR \fIN\fR]
+.br
+.B pintacast \-\-send
+\fIFILE\fR|\fIFOLDER\fR|\fILIST.m3u\fR|\fIURL\fR ... [\fIOPTIONS\fR]
+.br
+.B pintacast \-\-control
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+Without options, PintaCast opens its window: choose a TV, add files, folders,
+\&.m3u lists or links to the play queue, and control playback. Local files are
+served directly from this computer, only while they are in the queue, through an
+address with a random code.
+.PP
+With PintaTV as receiver it also selects audio and subtitle tracks, subtitle size
+and delay, speed and sleep timer, and shares its queue with other PintaCast.
+.PP
+It does not store the queue or history. Its settings are kept in
+\fI~/.config/donatellatech/pintacast/settings.conf\fR.
+.SH OPTIONS
+.TP
+.BR \-\-list " [" \-\-seconds " N]"
+Look for devices and list them.
+.TP
+.BI \-\-send " FILE|URL"
+Send to the queue without a window (may be repeated).
+.TP
+.BI \-\-device " TEXT"
+Part of the device name, its IP or its UDN.
+.TP
+.BI \-\-seconds " N"
+How long to keep running (default 20).
+.TP
+.BI \-\-audio " ID" "\fR, \fP" \-\-sub " ID"
+Choose tracks (PintaTV; \fB\-\-sub \-1\fR turns subtitles off).
+.TP
+.BI \-\-seek " S" "\fR, \fP" \-\-stop
+Seek to S seconds; stop at the end.
+.TP
+.BI \-\-speed " X" "\fR, \fP" \-\-subscale " X" "\fR, \fP" \-\-subdelay " S" "\fR, \fP" \-\-sleep " after|off|MIN"
+Playback settings (PintaTV).
+.TP
+.BR \-\-next ", " \-\-previous ", " \-\-play\-index " N, " \-\-remove " N, " \-\-clear
+Queue actions.
+.TP
+.BI \-\-save\-m3u " FILE"
+Save the queue as a playlist at the end.
+.TP
+.B \-\-control
+Control the queue of another PintaCast.
+.TP
+.BI \-\-name " TEXT"
+Name other PintaCast apps see.
+.TP
+.B \-\-verbose
+Detailed log.
+.TP
+.BR \-\-version ", " \-\-help
+Show the version or the help.
+.SH SEE ALSO
+.BR pintatv (1)
+.PP
+https://donatellatech.com/Pinta/
+.SH AUTHOR
+Carlos N. Perez-Montenegro (DonatellaTech) <contacto@donatellatech.com>

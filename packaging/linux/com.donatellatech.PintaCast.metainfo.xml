@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.donatellatech.PintaCast</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>PintaCast</name>
+  <summary>Send media to the TVs on your local network</summary>
+  <summary xml:lang="es">Envía contenido a los televisores de su red local</summary>
+  <summary xml:lang="it">Invia contenuti ai televisori della tua rete locale</summary>
+  <description>
+    <p>PintaCast sends local files, folders, .m3u lists and links to any UPnP AV / DLNA-compatible
+      TV or receiver, with a play queue. With PintaTV it adds audio and subtitle tracks, subtitle
+      size and delay, speed, a sleep timer and a queue shared between devices.</p>
+    <p>No account, no cloud, no telemetry and no ads. It does not store the queue or history.</p>
+  </description>
+  <launchable type="desktop-id">pintacast.desktop</launchable>
+  <url type="homepage">https://donatellatech.com/Pinta/</url>
+  <url type="vcs-browser">https://github.com/carlosperezco/PintaCast</url>
+  <url type="bugtracker">https://github.com/carlosperezco/PintaCast/issues</url>
+  <developer id="com.donatellatech">
+    <name>DonatellaTech</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-21"/>
+  </releases>
+</component>
