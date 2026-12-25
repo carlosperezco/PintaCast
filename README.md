@@ -24,6 +24,9 @@ when the receiver is [PintaTV](https://github.com/carlosperezco/PintaTV). It is 
   real *end of media* (a Stop from another device does not skip to the next item).
 - **Shared queue:** several PintaCast (PC or Android) sending to the same PintaTV see and
   control the same queue.
+- **Send to several devices:** tick «Also» on other devices and they play the same as the chosen
+  one, following its commands. With PintaTV they stay in sync (tenths of a second) by gently
+  adjusting the speed; with other TVs, only differences over 2 s are corrected.
 - Interface in English, Spanish and Italian.
 
 <p align="center"><img src="screenshots/pintacast.png" width="720" alt="PintaCast sending a video to PintaTV"></p>

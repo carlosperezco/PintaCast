@@ -9,6 +9,7 @@
  *        [--device texto] [--seconds N] [--audio ID] [--sub ID] [--seek S] [--stop]
  *        [--speed X] [--subscale X] [--subdelay S] [--sleep after|off|MIN]
  *        [--next] [--previous] [--play-index N] [--remove N] [--clear] [--save-m3u archivo]
+ *        [--also texto] [--also ...]          Otros dispositivos que reproducen lo mismo (grupo).
  *   --control [--device texto] ...            Maneja la cola de otro PintaCast (con --send añade a ella).
  *   --name texto                               Nombre de este PintaCast para los demás.
  *   --verbose                                  Registro detallado.
@@ -51,6 +52,7 @@ void printHelp()
                 "       [--speed X] [--subscale X] [--subdelay S] [--sleep after|off|MIN]  (PintaTV)\n"
                 "       [--next] [--previous] [--play-index N] [--remove N] [--clear]\n"
                 "       [--save-m3u FILE]         Save the queue as a playlist at the end\n"
+                "       [--also TEXT]             Also play on this device, kept in sync (repeatable)\n"
                 "  --control                      Control the queue of another PintaCast\n"
                 "  --name TEXT                    Name other PintaCast apps see\n"
                 "  --verbose                      Detailed log\n"
@@ -108,6 +110,7 @@ int main(int argc, char** argv)
         else if (a == "--list") { cli.list = true; useCli = true; }
         else if (a == "--send") { cli.send.push_back(nextArg()); useCli = true; }
         else if (a == "--device") cli.device = nextArg();
+        else if (a == "--also") cli.also.push_back(nextArg());
         else if (a == "--seconds") cli.seconds = std::atoi(nextArg().c_str());
         else if (a == "--audio") cli.audio = std::atoi(nextArg().c_str());
         else if (a == "--sub") cli.subtitle = std::atoi(nextArg().c_str());

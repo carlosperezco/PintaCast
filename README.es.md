@@ -26,6 +26,9 @@ Forma parte de [DonatellaTech](https://donatellatech.com/).
   siguiente).
 - **Cola compartida:** varios PintaCast (PC o Android) que envían al mismo PintaTV ven y
   manejan la misma cola.
+- **Enviar a varios:** marque «También» en otros dispositivos y reproducirán lo mismo que el
+  elegido, siguiendo sus órdenes. Con PintaTV se mantienen sincronizados (décimas de segundo)
+  ajustando la velocidad poco a poco; con otros televisores, solo se corrigen diferencias de más de 2 s.
 - Interfaz en español, inglés e italiano.
 
 <p align="center"><img src="screenshots/pintacast.png" width="720" alt="PintaCast enviando un vídeo a PintaTV"></p>

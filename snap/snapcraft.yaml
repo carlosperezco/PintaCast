@@ -5,7 +5,7 @@
 name: pintacast
 title: PintaCast
 base: core24
-version: '1.0.0'
+version: '1.1.0'
 summary: Send media to the TVs on your local network (UPnP AV / DLNA)
 description: |
   PintaCast sends local files, folders, .m3u lists and links to any

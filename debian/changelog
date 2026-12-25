@@ -1,3 +1,9 @@
+pintacast (1.1.0-0ppa1~noble1) noble; urgency=medium
+
+  * Enviar a varios dispositivos a la vez, sincronizados.
+
+ -- Carlos N. Perez-Montenegro <contacto@donatellatech.com>  Fri, 25 Dec 2026 12:00:00 +0100
+
 pintacast (1.0.0-0ppa1~noble1) noble; urgency=medium
 
   * Primera versión publicada en el PPA.

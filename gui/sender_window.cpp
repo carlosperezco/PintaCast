@@ -38,6 +38,7 @@
 #include <initializer_list>
 #include <functional>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -146,9 +147,13 @@ private:
     void showError(const std::string& msg);
     void updateTracks(const Status& s);
     void setStatusText(const std::string& text);
+    /// Casillas «También»: activas según el grupo; la del dispositivo elegido, desactivada.
+    void refreshAlsoChecks();
+    void updateGroup(const Status& s);
 
     // Señales (funciones estáticas: GTK es C)
     static void onDeviceSelected(GtkListBox*, GtkListBoxRow* row, gpointer self);
+    static void onAlsoToggled(GtkToggleButton* b, gpointer self);
     static void onRowActivated(GtkTreeView*, GtkTreePath* path, GtkTreeViewColumn*, gpointer self);
     static gboolean onSeekChange(GtkRange*, GtkScrollType, gdouble value, gpointer self);
     static void onVolumeChanged(GtkRange* r, gpointer self);
@@ -167,6 +172,7 @@ private:
     GtkWidget* window_ = nullptr;
     GtkWidget* deviceList_ = nullptr;
     GtkWidget* deviceHint_ = nullptr;
+    GtkWidget* groupLabel_ = nullptr;
     GtkListStore* queueStore_ = nullptr;
     GtkWidget* queueView_ = nullptr;
     GtkWidget* queueHint_ = nullptr;
@@ -196,6 +202,7 @@ private:
 
     std::vector<DeviceInfo> devices_;
     std::string selectedId_;
+    std::set<std::string> groupIds_;   ///< Otros dispositivos que reproducen lo mismo (no se guarda).
     std::vector<QueueItem> queue_;
     int current_ = -1;
     QueueInfo queueInfo_;
@@ -346,6 +353,14 @@ GtkWidget* SenderWindow::buildDevices()
     gtk_label_set_line_wrap(GTK_LABEL(deviceHint_), TRUE);
     gtk_style_context_add_class(gtk_widget_get_style_context(deviceHint_), "dim");
     gtk_box_pack_start(GTK_BOX(box), deviceHint_, FALSE, FALSE, 0);
+
+    // Grupo: desfase de cada dispositivo marcado con «También».
+    groupLabel_ = gtk_label_new(nullptr);
+    gtk_label_set_line_wrap(GTK_LABEL(groupLabel_), TRUE);
+    gtk_label_set_xalign(GTK_LABEL(groupLabel_), 0.0f);
+    gtk_style_context_add_class(gtk_widget_get_style_context(groupLabel_), "dim");
+    gtk_widget_set_no_show_all(groupLabel_, TRUE);
+    gtk_box_pack_start(GTK_BOX(box), groupLabel_, FALSE, FALSE, 0);
     return box;
 }
 
@@ -572,13 +587,25 @@ void SenderWindow::onDevices(std::vector<DeviceInfo> list)
             gtk_style_context_add_class(gtk_widget_get_style_context(badge), "badge");
             gtk_box_pack_start(GTK_BOX(b), badge, FALSE, FALSE, 0);
         }
-        gtk_container_add(GTK_CONTAINER(row), b);
+        // «También»: reproduce lo mismo que el dispositivo elegido (grupo).
+        GtkWidget* line = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+        gtk_box_pack_start(GTK_BOX(line), b, TRUE, TRUE, 0);
+        GtkWidget* also = gtk_check_button_new_with_label(tr("devices.also").c_str());
+        gtk_widget_set_tooltip_text(also, tr("devices.also_tip").c_str());
+        gtk_widget_set_valign(also, GTK_ALIGN_CENTER);
+        gtk_widget_set_margin_end(also, 6);
+        g_object_set_data_full(G_OBJECT(also), "id", g_strdup(d.id.c_str()), g_free);
+        g_signal_connect(also, "toggled", G_CALLBACK(&SenderWindow::onAlsoToggled), this);
+        gtk_box_pack_end(GTK_BOX(line), also, FALSE, FALSE, 0);
+        gtk_container_add(GTK_CONTAINER(row), line);
+        g_object_set_data(G_OBJECT(row), "also", also);
         g_object_set_data(G_OBJECT(row), "index", GINT_TO_POINTER(static_cast<int>(i)));
         gtk_list_box_insert(GTK_LIST_BOX(deviceList_), row, -1);
         if (d.id == selectedId_) toSelect = GTK_LIST_BOX_ROW(row);
     }
     gtk_widget_show_all(deviceList_);
     if (toSelect) gtk_list_box_select_row(GTK_LIST_BOX(deviceList_), toSelect);
+    refreshAlsoChecks();
     updating_ = false;
 
     gtk_widget_set_visible(deviceHint_, devices_.empty());
@@ -601,6 +628,10 @@ void SenderWindow::onDeviceSelected(GtkListBox*, GtkListBoxRow* row, gpointer se
     const DeviceInfo& d = w->devices_[static_cast<size_t>(i)];
     if (d.id == w->selectedId_) return;
     w->selectedId_ = d.id;
+    if (w->groupIds_.erase(d.id)) w->sender_.setGroup({w->groupIds_.begin(), w->groupIds_.end()});
+    w->updating_ = true;
+    w->refreshAlsoChecks();
+    w->updating_ = false;
     w->userPicked_ = true;
     w->settings_.lastDevice = d.id;
     w->settings_.save();
@@ -644,10 +675,58 @@ void SenderWindow::onQueue(std::vector<QueueItem> q, int current, QueueInfo info
     gtk_widget_set_visible(queueHint_, queue_.empty());
 }
 
+void SenderWindow::refreshAlsoChecks()
+{
+    GList* rows = gtk_container_get_children(GTK_CONTAINER(deviceList_));
+    for (GList* r = rows; r; r = r->next) {
+        auto* also = static_cast<GtkWidget*>(g_object_get_data(G_OBJECT(r->data), "also"));
+        if (!also) continue;
+        const char* id = static_cast<const char*>(g_object_get_data(G_OBJECT(also), "id"));
+        const bool isSelected = id && selectedId_ == id;
+        gtk_widget_set_sensitive(also, !selectedId_.empty() && !isSelected);
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(also), id && !isSelected && groupIds_.count(id));
+    }
+    g_list_free(rows);
+}
+
+void SenderWindow::onAlsoToggled(GtkToggleButton* b, gpointer self)
+{
+    auto* w = static_cast<SenderWindow*>(self);
+    if (w->updating_) return;
+    const char* id = static_cast<const char*>(g_object_get_data(G_OBJECT(b), "id"));
+    if (!id || w->selectedId_ == id) return;
+    if (gtk_toggle_button_get_active(b)) w->groupIds_.insert(id);
+    else w->groupIds_.erase(id);
+    w->sender_.setGroup({w->groupIds_.begin(), w->groupIds_.end()});
+}
+
+void SenderWindow::updateGroup(const Status& s)
+{
+    if (s.group.empty()) {
+        gtk_widget_hide(groupLabel_);
+        return;
+    }
+    std::string text = tr("group.title");
+    for (const auto& g : s.group) {
+        std::string line;
+        if (!g.reachable) line = tr("group.unreachable");
+        else if (g.offsetKnown && g.synced) line = tr("group.synced");
+        else if (g.offsetKnown) {
+            const double r = std::round(g.offset * 10.0) / 10.0;
+            line = trf(r >= 0 ? "group.ahead" : "group.behind", vtv::util::formatDouble(std::fabs(r), 1));
+        } else if (!g.state.empty() && g.state != "PLAYING") line = tr("state." + g.state);
+        else line = tr("group.waiting");
+        text += "\n• " + g.name + ": " + line;
+    }
+    gtk_label_set_text(GTK_LABEL(groupLabel_), text.c_str());
+    gtk_widget_show(groupLabel_);
+}
+
 void SenderWindow::onStatus(Status s)
 {
     status_ = std::move(s);
     updating_ = true;
+    updateGroup(status_);
 
     // Título y estado
     std::string title;
