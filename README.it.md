@@ -26,6 +26,9 @@ Fa parte di [DonatellaTech](https://donatellatech.com/).
   passa al successivo).
 - **Coda condivisa:** più PintaCast (PC o Android) che inviano allo stesso PintaTV vedono e
   gestiscono la stessa coda.
+- **Invia a più dispositivi:** spunta «Anche» su altri dispositivi e riprodurranno lo stesso
+  contenuto di quello scelto, seguendone i comandi. Con PintaTV restano sincronizzati (decimi di
+  secondo) regolando la velocità poco a poco; con altri televisori si correggono solo differenze oltre 2 s.
 - Interfaccia in italiano, inglese e spagnolo.
 
 <p align="center"><img src="screenshots/pintacast.png" width="720" alt="PintaCast che invia un video a PintaTV"></p>

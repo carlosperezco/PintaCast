@@ -3,6 +3,17 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado semántico.
 
 ## [Sin publicar]
+
+## [1.1.0] — 2026-12-25
+- **Enviar a varios:** casilla «También» en cada dispositivo. Los marcados reproducen lo mismo que
+  el elegido y siguen sus órdenes (reproducir, pausa, parar, buscar, siguiente, velocidad, pistas;
+  el volumen no). Debajo de la lista se ve el desfase de cada uno.
+- Sincronía con PintaTV: control proporcional sobre la velocidad (±10 % como máximo, sin cortes);
+  con más de 3 s de diferencia, un salto. Con otros televisores DLNA, solo saltos cuando la
+  diferencia pasa de 2 s (informan de la posición al segundo).
+- Si un dispositivo del grupo se pausa o se para desde su propio mando, vuelve al estado del elegido.
+- Línea de órdenes: `--also texto` (se puede repetir).
+- Núcleo actualizado (submódulo PintaTV).
 - Linux: snap para la Snap Store (`snap/snapcraft.yaml`, base core24, amd64 y arm64).
 - Linux: paquetes para el PPA de Ubuntu (`ppa:osirisco/pinta`): carpeta `debian/` y script
   `empaquetar_ppa.sh` (incluye el núcleo del submódulo en el archivo .orig).

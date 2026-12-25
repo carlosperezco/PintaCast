@@ -24,6 +24,7 @@ struct CliOptions {
     std::vector<std::string> actions; ///< --next, --previous, --play-index N, --remove N, --clear (en orden).
     std::string saveM3u;            ///< --save-m3u archivo: guarda la cola al terminar.
     std::string name;               ///< --name: nombre de este PintaCast para los demás.
+    std::vector<std::string> also;  ///< --also texto: otros dispositivos que reproducen lo mismo (grupo).
     int port = 39530;
 };
 

@@ -7,7 +7,7 @@
 # =============================================================================
 cmake_minimum_required(VERSION 3.16)
 
-project(PintaCast VERSION 1.0.0 LANGUAGES CXX)
+project(PintaCast VERSION 1.1.0 LANGUAGES CXX)
 
 set(APP_NAME "PintaCast")
 set(APP_ID   "pintacast")

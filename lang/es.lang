@@ -10,6 +10,14 @@ devices.title = Dispositivos
 devices.refresh = Buscar de nuevo
 devices.searching = Buscando televisores en la red…
 devices.pintatv = PintaTV: pistas, subtítulos y más
+devices.also = También
+devices.also_tip = Reproducir aquí también lo que se envía al dispositivo elegido, sincronizado
+group.title = También en:
+group.synced = sincronizado
+group.ahead = {n} s adelantado
+group.behind = {n} s atrasado
+group.waiting = esperando…
+group.unreachable = no responde
 
 queue.title = Cola de reproducción
 queue.add_files = Añadir archivos

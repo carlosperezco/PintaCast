@@ -8,6 +8,7 @@
 #include "vtvcore/sender.h"
 #include "vtvcore/util.h"
 
+#include <algorithm>
 #include <chrono>
 #include <condition_variable>
 #include <cstdio>
@@ -107,6 +108,22 @@ int runCli(const CliOptions& opt)
                             s.error.empty() ? "" : ("  " + vtv::i18n::tr(s.error) + " " + s.errorDetail).c_str());
                 std::fflush(stdout);
             }
+            // Grupo: desfase de cada dispositivo (como mucho una línea cada 2 s).
+            static uint64_t lastGroupLine = 0;
+            if (!s.group.empty() && vtv::util::nowMs() - lastGroupLine >= 2000) {
+                lastGroupLine = vtv::util::nowMs();
+                std::string line = "[grupo]";
+                for (const auto& g : s.group) {
+                    line += " " + g.name + "=" + (g.state.empty() ? "-" : g.state);
+                    if (g.offsetKnown) {
+                        const std::string v = vtv::util::formatDouble(g.offset, 2);
+                        line += std::string(v[0] == '-' ? " " : " +") + v + "s" + (g.synced ? " ok" : "");
+                    }
+                    line += g.pintaTV ? " [PintaTV];" : ";";
+                }
+                std::printf("%s\n", line.c_str());
+                std::fflush(stdout);
+            }
             if (s.state == "PLAYING") everPlayed = true;
             last = s;
             cv.notify_all();
@@ -162,6 +179,28 @@ int runCli(const CliOptions& opt)
     }
     std::printf("Dispositivo: %s (%s)%s\n", chosen.name.c_str(), chosen.address.c_str(), chosen.pintaTV ? " [PintaTV]" : "");
     sender.selectDevice(chosen.id);
+    if (!opt.also.empty()) {
+        // Grupo: se espera un poco a que aparezcan todos.
+        std::vector<std::string> ids;
+        std::unique_lock<std::mutex> lock(m);
+        cv.wait_for(lock, std::chrono::seconds(4), [&] {
+            ids.clear();
+            for (const auto& f : opt.also)
+                for (const auto& d : devices)
+                    if (d.id != chosen.id && matches(d, f) &&
+                        std::find(ids.begin(), ids.end(), d.id) == ids.end()) {
+                        ids.push_back(d.id);
+                        break;
+                    }
+            return ids.size() >= opt.also.size();
+        });
+        for (const auto& id : ids)
+            for (const auto& d : devices)
+                if (d.id == id) std::printf("También en: %s (%s)%s\n", d.name.c_str(), d.address.c_str(), d.pintaTV ? " [PintaTV]" : "");
+        if (ids.size() < opt.also.size()) std::printf("Aviso: no se encontraron todos los dispositivos de --also\n");
+        lock.unlock();
+        sender.setGroup(ids);
+    }
 
     std::vector<QueueItem> items;
     for (const auto& s : opt.send)
